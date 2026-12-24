@@ -22,7 +22,7 @@ dependencies = [
   "nibabel>=5.2.1",
   "tqdm>=4.66.4",
   "gt-twixtools>=1.0.1",
-  "gGRAPPA @ git+https://github.com/mind-inria/ggrappa"
+  "gGRAPPA @ git+https://github.com/AsmaTANABEN/ggrappa@e385cb5e0d04a766d8a83c4c6a700ca41c8a4c61"
 ]
 
 [project.scripts]
