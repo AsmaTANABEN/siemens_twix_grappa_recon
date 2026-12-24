@@ -213,6 +213,7 @@ class SiemensTwixReco:
             sig_padded = np.zeros(trg_sz, dtype=sig.dtype)
             sig_padded[:,(trg_sz[1]-sz[1]):,(trg_sz[2]-sz[2]):,(trg_sz[3]-sz[3]):] = sig
             return sig_padded
+        return sig
 
     def _fixShape(self):
         sz = self.sig.shape
@@ -295,7 +296,7 @@ class SiemensTwixReco:
                     if self.doPhaseCorr:
                         self.sig = self._performPhaseCorr(self.sig, self.twix.phasecor)
                     self.sig = self.sig.numpy()
-                    self.sig = self._pad_for_partialFourier()
+                    self.sig = self._pad_for_partialFourier(self.sig)
                     self._saveSig()
 
     def _readAcs(self):
@@ -352,7 +353,7 @@ class SiemensTwixReco:
         if self.doPhaseCorr:
             self.sig = self._performPhaseCorr(self.sig, self.twix.phasecor)
         
-        self.sig = torch.from_n_pad_for_partialFourierumpy(self.sig) if type(self.sig) is not torch.Tensor else self.sig
+        self.sig = torch.from_numpy(self.sig) if type(self.sig) is not torch.Tensor else self.sig
         self._performRampRegrid()
         self._performGrappa()
         self.sig = self._pad_for_partialFourier(self.sig)
